@@ -3,6 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PublicEventController;
 use App\Http\Controllers\SportController;
+use App\Http\Controllers\OrganizerController;
+use App\Http\Controllers\EventController;
 
 Route::get('/', [PublicEventController::class, 'index'])->name('home');
 
@@ -21,6 +23,10 @@ Route::middleware(['auth', 'admin'])
         Route::view('/', 'admin.dashboard')->name('dashboard');
 
         Route::resource('sports', SportController::class)->except('show');
+
+        Route::resource('organizers', OrganizerController::class)->except('show');
+
+        Route::resource('events', EventController::class)->except('show');
     });
 
 require __DIR__.'/auth.php';

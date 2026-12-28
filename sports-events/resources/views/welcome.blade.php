@@ -146,6 +146,62 @@
             color: #526574;
         }
 
+        .filters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            align-items: end;
+            gap: 14px;
+            margin: 28px 0;
+            padding: 20px;
+            border: 1px solid #e1e8eb;
+            border-radius: 14px;
+            background: white;
+        }
+
+        .filter-field label {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .filter-field input,
+        .filter-field select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5da;
+            border-radius: 7px;
+            background: white;
+        }
+
+        .filter-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .filter-submit {
+            padding: 10px 16px;
+            border: 0;
+            border-radius: 7px;
+            background: #21664f;
+            color: white;
+            cursor: pointer;
+        }
+
+        .filter-reset {
+            color: #526574;
+            text-decoration: none;
+        }
+
+        .event-image {
+            width: 100%;
+            height: 190px;
+            margin-bottom: 18px;
+            border-radius: 9px;
+            object-fit: cover;
+        }
+
         @media (max-width: 600px) {
             .header-content {
                 min-height: 68px;
@@ -175,12 +231,57 @@
             <h1>Намери събитие. Бъди част от играта.</h1>
             <p>Разгледай предстоящи турнири, срещи и състезания, организирани от спортни клубове и организации.</p>
         </section>
+        
+        <form method="GET" action="{{ route('home') }}" class="filters">
+            <div class="filter-field">
+                <label for="date">Дата на провеждане</label>
+                <input id="date" name="date" type="date" value="{{ request('date') }}">
+            </div>
 
-        <h2 class="section-heading">Последно добавени събития</h2>
+            <div class="filter-field">
+                <label for="sport_id">Спорт</label>
+                <select id="sport_id" name="sport_id">
+                    <option value="">Всички спортове</option>
+                    @foreach ($sports as $sport)
+                        <option value="{{ $sport->id }}" @selected(request('sport_id') == $sport->id)>
+                            {{ $sport->name }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+
+            <div class="filter-field">
+                <label for="organizer_id">Организатор</label>
+                <select id="organizer_id" name="organizer_id">
+                    <option value="">Всички организатори</option>
+                    @foreach ($organizers as $organizer)
+                        <option value="{{ $organizer->id }}" @selected(request('organizer_id') == $organizer->id)>
+                            {{ $organizer->name }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+
+            <div class="filter-actions">
+                <button type="submit" class="filter-submit">Търси</button>
+                <a href="{{ route('home') }}" class="filter-reset">Изчисти</a>
+            </div>
+        </form>
+
+        <h2 class="section-heading">
+            {{ $isFiltered ? 'Резултати от търсенето' : 'Последно добавени събития' }}
+        </h2>
 
         <section class="events">
             @forelse ($events as $event)
                 <article class="event-card">
+                    @if ($event->image_path)
+                    <img
+                        src="{{ asset('storage/' . $event->image_path) }}"
+                        alt="{{ $event->title }}"
+                        class="event-image"
+                    >
+                    @endif
                     <div class="card-top">
                         <span class="sport">{{ $event->sport->name }}</span>
                         <span class="duration">{{ $event->duration_minutes }} минути</span>
@@ -203,7 +304,9 @@
                     @endif
                 </article>
             @empty
-                <p class="empty">Все още няма добавени събития.</p>
+                <p class="empty">
+                    {{ $isFiltered ? 'Няма събития, които отговарят на търсенето.' : 'Все още няма добавени събития.' }}
+                </p>
             @endforelse
         </section>
     </main>
