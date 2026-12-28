@@ -202,6 +202,48 @@
             object-fit: cover;
         }
 
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .register {
+            padding: 10px 18px;
+            border-radius: 8px;
+            background: #21664f;
+            color: white;
+            text-decoration: none;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-actions form {
+            margin: 0;
+        }
+
+        .register {
+            padding: 10px 18px;
+            border-radius: 8px;
+            background: #21664f;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logout-button {
+            padding: 10px 18px;
+            border: 1px solid #a9d8c8;
+            border-radius: 8px;
+            background: transparent;
+            color: white;
+            font: inherit;
+            cursor: pointer;
+        }
+
         @media (max-width: 600px) {
             .header-content {
                 min-height: 68px;
@@ -221,7 +263,28 @@
     <header class="header">
         <div class="header-content">
             <a class="brand" href="{{ route('home') }}">Спортен календар</a>
-            <a class="login" href="{{ route('login') }}">Вход</a>
+
+            @guest
+                <div class="header-actions">
+                    <a class="login" href="{{ route('login') }}">Вход</a>
+                    <a class="register" href="{{ route('register') }}">Регистрация</a>
+                </div>
+            @endguest
+
+            @auth
+                <div class="header-actions">
+                    <a class="login" href="{{ route('dashboard') }}">Табло</a>
+
+                    @if (auth()->user()->is_admin)
+                        <a class="register" href="{{ route('admin.dashboard') }}">Администрация</a>
+                    @endif
+
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button class="logout-button" type="submit">Изход</button>
+                    </form>
+                </div>
+            @endauth
         </div>
     </header>
 

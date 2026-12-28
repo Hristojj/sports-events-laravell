@@ -1,0 +1,21 @@
+{
+    "Dashboard": "Табло",
+    "Profile": "Профил",
+    "Log Out": "Изход",
+    "Log in": "Вход",
+    "Register": "Регистрация",
+    "Name": "Име",
+    "Email": "Имейл",
+    "Password": "Парола",
+    "Confirm Password": "Потвърди паролата",
+    "Remember me": "Запомни ме",
+    "Forgot your password?": "Забравена парола?",
+    "Already registered?": "Вече имате профил?",
+    "Don't have an account?": "Нямате профил?",
+    "Whoops! Something went wrong.": "Възникна грешка.",
+    "Email Address": "Имейл адрес",
+    "Password confirmation": "Потвърждение на паролата",
+    "Send password reset link": "Изпрати линк за смяна на паролата",
+    "Reset Password": "Смяна на паролата",
+    "Forgot Password": "Забравена парола"
+}
