@@ -8,7 +8,9 @@
     <div class="py-6">
         <div class="max-w-2xl mx-auto sm:px-6 lg:px-8">
             <div class="rounded bg-white p-6 shadow-sm">
-                <form method="POST" action="{{ $organizer->exists ? route('admin.organizers.update', $organizer) : route('admin.organizers.store') }}">
+                <form method="POST" action="{{ $organizer->exists ? route('admin.organizers.update', $organizer) : route('admin.organizers.store') }}"
+                novalidate
+                >
                     @csrf
 
                     @if ($organizer->exists)

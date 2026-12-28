@@ -12,6 +12,7 @@
                     method="POST"
                     enctype="multipart/form-data"
                     action="{{ $event->exists ? route('admin.events.update', $event) : route('admin.events.store') }}"
+                    novalidate
                 >
                     @csrf
 
