@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="bg">
 <head>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Спортен календар</title>
@@ -338,13 +340,7 @@
         <section class="events">
             @forelse ($events as $event)
                 <article class="event-card">
-                    @if ($event->image_path)
-                    <img
-                        src="{{ asset('storage/' . $event->image_path) }}"
-                        alt="{{ $event->title }}"
-                        class="event-image"
-                    >
-                    @endif
+                    <x-sport-image :event="$event" />
                     <div class="card-top">
                         <span class="sport">{{ $event->sport->name }}</span>
                         <span class="duration">{{ $event->duration_minutes }} минути</span>

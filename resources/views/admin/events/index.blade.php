@@ -23,13 +23,7 @@
                 @forelse ($events as $event)
                     <article class="rounded bg-white p-4 shadow-sm">
                         <div class="flex flex-col gap-4 sm:flex-row">
-                            @if ($event->image_path)
-                                <img
-                                    src="{{ asset('storage/' . $event->image_path) }}"
-                                    alt="{{ $event->title }}"
-                                    class="h-32 w-full rounded object-cover sm:w-48"
-                                >
-                            @endif
+                            <x-sport-image :event="$event" />
 
                             <div class="flex-1">
                                 <h3 class="font-semibold">{{ $event->title }}</h3>
