@@ -1,0 +1,296 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --sport-navy: #102a3a;
+    --sport-green: #21664f;
+    --sport-green-dark: #164b3b;
+    --sport-page: #f3f6f8;
+    --sport-ink: #172b3a;
+    --sport-muted: #526574;
+    --sport-border: #dce5e9;
+    --sport-white: #ffffff;
+}
+
+body {
+    color: var(--sport-ink);
+    font-family: Arial, sans-serif;
+}
+
+.sport-page {
+    min-height: 100vh;
+    background: var(--sport-page);
+}
+
+.sport-card {
+    border: 1px solid var(--sport-border);
+    border-radius: 16px;
+    background: var(--sport-white);
+    box-shadow: 0 8px 24px rgba(16, 42, 58, 0.06);
+}
+
+.sport-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.sport-button:hover {
+    transform: translateY(-1px);
+}
+
+.sport-button-primary {
+    background: var(--sport-green);
+    color: var(--sport-white);
+}
+
+.sport-button-primary:hover {
+    background: var(--sport-green-dark);
+}
+
+.sport-button-outline {
+    border: 1px solid #a9d8c8;
+    color: var(--sport-white);
+}
+
+.sport-field {
+    width: 100%;
+    border: 1px solid var(--sport-border);
+    border-radius: 8px;
+    background: var(--sport-white);
+    padding: 10px 12px;
+    color: var(--sport-ink);
+}
+
+.sport-label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--sport-ink);
+    font-weight: 600;
+}
+
+.sport-nav {
+    background: var(--sport-navy);
+    color: var(--sport-white);
+}
+
+.sport-nav-inner {
+    display: flex;
+    width: min(1100px, 92%);
+    min-height: 76px;
+    margin: 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.sport-brand {
+    color: var(--sport-white);
+    font-size: 20px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.sport-nav-links {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 8px;
+}
+
+.sport-nav-link {
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: #dbe8ed;
+    text-decoration: none;
+}
+
+.sport-nav-link:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--sport-white);
+}
+
+.sport-nav-account {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.sport-nav-account form {
+    margin: 0;
+}
+
+.sport-nav-logout {
+    border: 1px solid #a9d8c8;
+    border-radius: 8px;
+    background: transparent;
+    padding: 9px 14px;
+    color: var(--sport-white);
+    font: inherit;
+    cursor: pointer;
+}
+
+@media (max-width: 700px) {
+    .sport-nav-inner {
+        padding: 14px 0;
+    }
+
+    .sport-nav-links {
+        order: 3;
+        flex-basis: 100%;
+        flex-wrap: wrap;
+    }
+}
+
+.event-image {
+    display: block;
+    width: 100%;
+    height: 170px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.sport-auth-shell {
+    width: min(100% - 2rem, 480px);
+    margin: 3rem auto;
+}
+
+.sport-auth-home {
+    display: inline-block;
+    margin-bottom: 1rem;
+    color: var(--sport-green-dark);
+    text-decoration: none;
+}
+
+.sport-auth-card {
+    padding: 2rem;
+    border: 1px solid var(--sport-border);
+    border-radius: 1rem;
+    background: var(--sport-white);
+    box-shadow: 0 12px 32px rgb(20 45 58 / 8%);
+}
+
+.sport-auth-kicker {
+    margin: 0 0 0.5rem;
+    color: var(--sport-green-dark);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.sport-auth-title {
+    margin: 0;
+    color: var(--sport-ink);
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.sport-auth-subtitle {
+    margin: 0.5rem 0 1.5rem;
+    color: var(--sport-muted);
+}
+
+.sport-auth-form {
+    display: grid;
+    gap: 1rem;
+}
+
+.sport-auth-remember {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--sport-muted);
+}
+
+.sport-auth-remember input {
+    accent-color: var(--sport-green);
+}
+
+.sport-auth-link {
+    color: var(--sport-green-dark);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.sport-auth-link:hover,
+.sport-auth-home:hover {
+    text-decoration: underline;
+}
+
+.sport-auth-footer {
+    margin: 1.5rem 0 0;
+    color: var(--sport-muted);
+    text-align: center;
+}
+
+@media (max-width: 520px) {
+    .sport-auth-shell {
+        margin-top: 1.5rem;
+    }
+
+    .sport-auth-card {
+        padding: 1.5rem;
+    }
+}
+
+.sport-auth-card h1.sport-auth-title {
+    font-size: 1.8rem;
+    line-height: 1.2;
+}
+
+.sport-auth-card h1.sport-auth-title {
+    margin: 0 0 1.5rem;
+    color: var(--sport-ink);
+    font-size: 1.8rem;
+    line-height: 1.2;
+}
+
+.sport-auth-form {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.sport-auth-form > div {
+    display: grid;
+    gap: 0.4rem;
+}
+
+.sport-auth-form .mt-1 {
+    margin-top: 0;
+}
+
+.sport-auth-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    font-size: 0.95rem;
+}
+
+@media (max-width: 520px) {
+    .sport-auth-links {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+.sport-auth-layout {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 2rem 1rem;
+    background: var(--sport-page);
+}
+
+.sport-auth-shell {
+    margin: 0 auto;
+}
